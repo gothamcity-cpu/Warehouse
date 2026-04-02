@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: warehouse_events
+    description: "Cleaned warehouse events from the WarehouseEvents source table"
+    columns:
+      - name: event_id
+        description: "Unique identifier for each event"
+        tests:
+          - unique
+          - not_null
+
+      - name: event_type
+        description: "Type of warehouse event"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ORDER_PLACED', 'SHIPMENT_SENT', 'STOCK_OUT', 'STOCK_IN']
+
+      - name: status
+        description: "Current status of the event"
+        tests:
+          - not_null
+
+      - name: warehouse_id
+        description: "Identifier for the warehouse"
+        tests:
+          - not_null
+
+      - name: event_time
+        description: "Timestamp when the event occurred"
+        tests:
+          - not_null
